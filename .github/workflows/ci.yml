@@ -31,6 +31,13 @@ jobs:
         working-directory: backend
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Enforce organization English policy
+        uses: The-Null-Catchers/.github/.github/actions/english-policy-check@cd21e11d2e18ff09b903f44e6a849b90b29413e2
+        with:
+          base-sha: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+          head-sha: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
