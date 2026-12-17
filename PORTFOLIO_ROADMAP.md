@@ -24,9 +24,12 @@ This roadmap applies to this repository and follows the shared Null Catchers por
 
 [Release readiness](docs/RELEASE_READINESS.md) documents cross-client interoperability, restore, and key rotation. The project remains in pre-release.
 
-1. [ ] Create a synthetic vault entry and test lock and unlock. Open it from a second client and check that the value matches.
-2. [ ] Edit the same item concurrently, document the conflict, and restore an encrypted backup to a separate test vault. Verify the item count and rejection of invalid decryption credentials.
+1. [x] Create a synthetic vault entry and test lock and unlock. Open it from a second client and check that the value matches. Covered by [`vault.spec.ts`](https://github.com/The-Null-Catchers/VaultPass/blob/main/web/e2e/vault.spec.ts) (register, encrypt, lock, unlock, decrypt, edit, then sync in a second browser session).
+2. [x] Edit the same item concurrently, document the conflict, and restore an encrypted backup to a separate test vault. Verify the item count and rejection of invalid decryption credentials. Covered by [`acceptance.spec.ts`](https://github.com/The-Null-Catchers/VaultPass/blob/main/web/e2e/acceptance.spec.ts), merged in [PR #110](https://github.com/The-Null-Catchers/VaultPass/pull/110): two browser contexts edit the same item, the stale write is rejected and both edits are kept; an encrypted backup restores two items into a different synthetic account; a wrong master password shows an error and imports nothing. The API traffic recorded in both tests contains none of the synthetic secrets or the master password.
 3. [ ] Record the clients, commit SHA, and verification limits, including physical biometric testing when available.
+   Recorded so far: both milestones above passed in [CI run 50032541039](https://github.com/The-Null-Catchers/VaultPass/actions/runs/50032541039) on `main` at `5527fbd7ee09b93d277d596c3010139a8e284fcc`, with two Chromium contexts against the FastAPI backend (SQLite in the E2E job). The Flutter client is covered by its own tests and the cross-client test vectors in [Release readiness](docs/RELEASE_READINESS.md), not by these browser tests. Still open: a mobile-to-web walkthrough, physical biometric testing and a recording.
+
+PR #110 also fixed a defect these tests found: restoring a backup with the wrong master password showed no error, because WebCrypto reports a failed decryption with an empty message. The restore now says the password is incorrect or the backup is damaged.
 
 ## Portfolio acceptance checklist
 
