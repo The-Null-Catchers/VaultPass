@@ -183,7 +183,7 @@ export default function Home() {
     try {
       await action();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Operation failed");
+      setError((e instanceof Error && e.message) || "Operation failed");
     } finally {
       setBusy(false);
     }
