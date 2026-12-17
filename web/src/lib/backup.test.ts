@@ -29,7 +29,7 @@ test("encrypted backup restores synthetic entries, skips deleted entries, and re
   };
 
   assert.deepEqual(await restoreBackup(backup, master), [item, second]);
-  await assert.rejects(restoreBackup(backup, "wrong password"));
+  await assert.rejects(restoreBackup(backup, "wrong password"), /Incorrect master password/);
   assert.throws(() => validateItem({ title: "bad", type: "login", password: { unexpected: true } }));
 
   // Invalid metadata must be rejected before attempting password derivation.

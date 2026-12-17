@@ -25,7 +25,9 @@ export async function restoreBackup(value:unknown,master:string):Promise<VaultDa
      seen.has(item.id))throw new Error("Invalid backup item");
   seen.add(item.id);
  }
- const account=await unlock(master,data.user_id,data.bundle);
+ // WebCrypto reports a failed AES-GCM tag check as an OperationError with an
+ // empty message, so give the user an actionable one.
+ const account=await unlock(master,data.user_id,data.bundle).catch(()=>{throw new Error("Incorrect master password for this backup, or the backup is damaged");});
  try{const key=await open(account,vault.wrapped_key,context("vault",data.user_id,vault.id));
  try{const items:VaultData[]=[];for(const item of data.items){if(item.purged||item.deleted)continue;items.push(validateItem(await decryptJSON(key,item.payload,context("item",vault.id,item.id,item.version))));}return items;}finally{key.fill(0);}
  }finally{account.fill(0);}

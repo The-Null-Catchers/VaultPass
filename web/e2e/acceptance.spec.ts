@@ -165,16 +165,18 @@ test("encrypted backup restores into a different synthetic account and rejects w
       picker.setInputFiles(upload),
     ]);
     // The security invariant is that an incorrect password imports nothing.
-    // The UI may report failure through an error banner or simply remain unchanged.
+    // Wait for the Argon2 derivation to finish and the restore to be rejected
+    // before asserting that nothing was imported.
+    await expect(destination.locator(".error[role=alert]")).toContainText("Incorrect master password", { timeout: 60_000 });
     await expect(destination.getByText("Backup restored as new encrypted copies", { exact: true })).toHaveCount(0);
-    await destination.getByRole("button", { name: "All items", exact: true }).click();
+    await destination.getByRole("button", { name: /^All items \d+$/ }).click();
     await expect(destination.locator("button.item")).toHaveCount(0);
 
     await destination.getByRole("button", { name: "Settings", exact: true }).click();
     destination.once("dialog", dialog => { void dialog.accept(master); });
     await picker.setInputFiles(upload);
     await expect(destination.getByText("Backup restored as new encrypted copies", { exact: true })).toBeVisible({ timeout: 60_000 });
-    await destination.getByRole("button", { name: "All items", exact: true }).click();
+    await destination.getByRole("button", { name: /^All items \d+$/ }).click();
     await expect(destination.locator("button.item")).toHaveCount(2);
     await expect(destination.locator("button.item").filter({ hasText: first })).toBeVisible();
     await expect(destination.locator("button.item").filter({ hasText: second })).toBeVisible();
