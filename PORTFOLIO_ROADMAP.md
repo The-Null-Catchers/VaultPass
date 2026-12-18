@@ -35,11 +35,11 @@ PR #110 also fixed a defect these tests found: restoring a backup with the wrong
 
 - [ ] Another person can reproduce the primary workflow from a clean checkout using the README and test credentials or fixtures.
 - [ ] The demo tells one complete story with a defined user, problem, and saved result.
-- [ ] Tests cover the main flow, an important failure, and access boundaries when multiple accounts are involved.
+- [x] Tests cover the main flow, an important failure, and access boundaries when multiple accounts are involved. *(Two-browser sync and a rejected concurrent edit in E2E; team roles, invitations and member removal with rekeying, and refresh-token replay in backend tests.)*
 - [ ] Demo data is labeled synthetic and reproducible. Review screenshots and recordings for secrets and customer data.
 - [ ] Include four to six real screenshots where appropriate, a 60–120 second recording, and working links. Identify the revision used for capture.
-- [ ] The README describes implemented capabilities, setup, architecture, limits, tests, and the demo.
-- [ ] A short case study explains two engineering decisions, a considered alternative, and how the system handles an actual failure.
+- [x] The README describes implemented capabilities, setup, architecture, limits, tests, and the demo.
+- [x] A short case study explains two engineering decisions, a considered alternative, and how the system handles an actual failure. *(See the [case study](docs/CASE_STUDY.md): ciphertext-only server, stale-write rejection, and two devices editing the same item.)*
 - [ ] Release evidence records the commit SHA, CI, prerequisites, and limits. Performance data includes workload, hardware, and method.
 - [ ] Licensing and contributor attribution are settled before distribution. Choose the license for each repository individually.
 
