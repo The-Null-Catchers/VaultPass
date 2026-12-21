@@ -117,6 +117,10 @@ flutter test
 
 Backend unit/security tests use an isolated SQLite database and substitute the Redis limiter; dedicated rate-limiter tests verify rejection and fail-closed behavior. CI separately runs PostgreSQL migrations. These distinctions matter: unit tests alone do not prove PostgreSQL concurrency behavior.
 
+Browser tests (`cd web && npm run e2e`, run in CI) use two Chromium contexts against the real backend: register, encrypt, lock, unlock and sync between clients; a concurrent edit rejected with 409 and kept as a new item; and an encrypted backup restored into another account, with a wrong password refused. Each checks that no plaintext secret, title or master password crosses the wire. The [case study](docs/CASE_STUDY.md) explains the zero-knowledge and conflict design.
+
+Limits: the E2E backend uses SQLite; mobile is covered by unit and widget tests, not device runs; physical biometric testing and an independent security review are outstanding.
+
 ## Android artifacts
 
 The Flutter CI job uploads a **debug-signed test APK** and an **unsigned release AAB**. Set repository variable `VAULTPASS_API_URL` to your HTTPS API base (for the web proxy, `https://your-domain/api`). Without it, builds point to `https://vaultpass.example.invalid` and cannot connect; this is deliberately not a fake working backend.
