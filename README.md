@@ -154,6 +154,8 @@ See [.env.example](.env.example) and [deployment guide](docs/DEPLOYMENT.md). Nev
 
 ## Demo and screenshots
 
+A [106-second recording](docs/evidence/vaultpass-acceptance-run.mp4) of the browser acceptance suite shows two sessions of one account, two browsers editing the same item (the stale save is rejected and kept as a new item), and an encrypted backup restored into a second account. It was recorded on 2026-12-21 from `main` at `906bcba` (only the recording option and helper below added) in Chromium 159 against the local FastAPI backend on SQLite. Every account, password and secret in it is synthetic, and every frame was reviewed before publishing. To record it again: `cd web && E2E_RECORD=1 npm run e2e` writes a video per browser to `test-results/` (local only; CI does not record).
+
 Import [the fake JSON template](docs/import-template.json) from web Settings. Every value is synthetic and marked as such. Screenshots should be made with this isolated demo account; never capture real vault data. The UI supports desktop/mobile layouts, dark mode, generator, security activity, device views and the current Team Vault management surface.
 
 ## Security reporting

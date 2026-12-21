@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { contextOptions } from "./recording";
 import { readFile } from "node:fs/promises";
 import { test, expect, type Page } from "@playwright/test";
 
@@ -60,7 +61,7 @@ test("two browser clients reject stale writes without losing either synthetic ed
   await register(page, email);
   await addItem(page, original, secret);
 
-  const secondContext = await browser.newContext();
+  const secondContext = await browser.newContext(contextOptions("second-browser"));
   try {
     const second = await secondContext.newPage();
     const secondBodies = recordApiBodies(second);
@@ -146,7 +147,7 @@ test("encrypted backup restores into a different synthetic account and rejects w
     expect(backupText).not.toContain(cleartext);
   }
 
-  const destinationContext = await browser.newContext();
+  const destinationContext = await browser.newContext(contextOptions("destination-account"));
   try {
     const destination = await destinationContext.newPage();
     const destinationBodies = recordApiBodies(destination);
