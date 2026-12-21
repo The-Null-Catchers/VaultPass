@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { test, expect } from "@playwright/test";
+import { evidence } from "./recording";
 
 test("team vault keeps item plaintext client-side", async ({ page }) => {
   test.setTimeout(300000);
@@ -73,6 +74,7 @@ test("team vault keeps item plaintext client-side", async ({ page }) => {
 
   await expect(page.getByText(title, { exact: true })).toBeVisible();
   await expect(page.getByText(username, { exact: true })).toBeVisible();
+  await evidence(page, "06-team-vault-item");
 
   const wire = apiBodies.join("\n");
   expect(wire).not.toContain(master);
