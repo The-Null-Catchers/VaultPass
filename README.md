@@ -156,6 +156,16 @@ See [.env.example](.env.example) and [deployment guide](docs/DEPLOYMENT.md). Nev
 
 A [106-second recording](docs/evidence/vaultpass-acceptance-run.mp4) of the browser acceptance suite shows two sessions of one account, two browsers editing the same item (the stale save is rejected and kept as a new item), and an encrypted backup restored into a second account. It was recorded on 2026-12-21 from `main` at `906bcba` (only the recording option and helper below added) in Chromium 159 against the local FastAPI backend on SQLite. Every account, password and secret in it is synthetic, and every frame was reviewed before publishing. To record it again: `cd web && E2E_RECORD=1 npm run e2e` writes a video per browser to `test-results/` (local only; CI does not record).
 
+Screenshots from the same tests, captured on 2026-12-21 at `d6e123f` in Chromium 159 (1440 × 1000, synthetic data, each reviewed; the round badge in the corner is the Next.js development indicator):
+
+| | |
+| --- | --- |
+| ![Encrypted item saved](docs/evidence/screenshots/01-encrypted-item-saved.png) Item saved, secret hidden | ![Second session decrypts](docs/evidence/screenshots/02-second-session-decrypts.png) A second session decrypts the edited item |
+| ![Stale save rejected](docs/evidence/screenshots/03-stale-save-rejected.png) A stale save is rejected; the draft stays | ![Both edits kept](docs/evidence/screenshots/04-both-edits-kept.png) Both edits kept after resolving |
+| ![Wrong backup password](docs/evidence/screenshots/05-backup-wrong-password-refused.png) A wrong backup password restores nothing | ![Team vault item](docs/evidence/screenshots/06-team-vault-item.png) An encrypted team-vault item |
+
+`E2E_SCREENSHOTS=<directory> npm run e2e` saves them again (local only).
+
 Import [the fake JSON template](docs/import-template.json) from web Settings. Every value is synthetic and marked as such. Screenshots should be made with this isolated demo account; never capture real vault data. The UI supports desktop/mobile layouts, dark mode, generator, security activity, device views and the current Team Vault management surface.
 
 ## Security reporting

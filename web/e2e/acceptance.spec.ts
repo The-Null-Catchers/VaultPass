@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { contextOptions } from "./recording";
+import { contextOptions, evidence } from "./recording";
 import { readFile } from "node:fs/promises";
 import { test, expect, type Page } from "@playwright/test";
 
@@ -89,6 +89,7 @@ test("two browser clients reject stale writes without losing either synthetic ed
     await expect(second.getByRole("dialog").getByRole("alert")).toBeVisible();
     // A rejected save must leave the local draft visible, not silently discard it.
     await expect(second.getByLabel("Title", { exact: true })).toHaveValue(stale);
+    await evidence(second, "03-stale-save-rejected");
 
     await second.getByRole("button", { name: "Close editor" }).click();
     await second.getByRole("button", { name: "Sync vault" }).click();
@@ -101,6 +102,7 @@ test("two browser clients reject stale writes without losing either synthetic ed
     await expect(page.locator("button.item")).toHaveCount(2);
     await expect(page.locator("button.item").filter({ hasText: winner })).toBeVisible();
     await expect(page.locator("button.item").filter({ hasText: preserved })).toBeVisible();
+    await evidence(page, "04-both-edits-kept");
 
     for (const wire of [firstBodies.join("\n"), secondBodies.join("\n")]) {
       expect(wire).not.toContain(master);
@@ -169,6 +171,7 @@ test("encrypted backup restores into a different synthetic account and rejects w
     // Wait for the Argon2 derivation to finish and the restore to be rejected
     // before asserting that nothing was imported.
     await expect(destination.locator(".error[role=alert]")).toContainText("Incorrect master password", { timeout: 60_000 });
+    await evidence(destination, "05-backup-wrong-password-refused");
     await expect(destination.getByText("Backup restored as new encrypted copies", { exact: true })).toHaveCount(0);
     await destination.getByRole("button", { name: /^All items \d+$/ }).click();
     await expect(destination.locator("button.item")).toHaveCount(0);
