@@ -41,7 +41,7 @@ PR #110 also fixed a defect these tests found: restoring a backup with the wrong
 - [x] The README describes implemented capabilities, setup, architecture, limits, tests, and the demo.
 - [x] A short case study explains two engineering decisions, a considered alternative, and how the system handles an actual failure. *(See the [case study](docs/CASE_STUDY.md): ciphertext-only server, stale-write rejection, and two devices editing the same item.)*
 - [ ] Release evidence records the commit SHA, CI, prerequisites, and limits. Performance data includes workload, hardware, and method.
-- [ ] Licensing and contributor attribution are settled before distribution. Choose the license for each repository individually.
+- [x] Licensing and contributor attribution are settled before distribution. Choose the license for each repository individually. *([Apache-2.0](LICENSE), chosen by the owner; attribution is in the README's License section.)*
 
 A hosted demo is optional. Code execution, server administration, and secret management can be demonstrated through a recording and a reproducible isolated environment. Keep public demo access scoped to the activities it needs.
 
