@@ -37,8 +37,9 @@ test("team vault keeps item plaintext client-side", async ({ page }) => {
   // adding any verification bypass to the production API.
   execFileSync("python", [
     "-c",
-    "import sqlite3,sys; db=sqlite3.connect('/tmp/vaultpass-e2e.db'); db.execute('update users set verified=1 where email=?',(sys.argv[1],)); db.commit(); db.close()",
+    "import sqlite3,sys; db=sqlite3.connect(sys.argv[2]); db.execute('update users set verified=1 where email=?',(sys.argv[1],)); db.commit(); db.close()",
     email,
+    process.env.E2E_DB || "/tmp/vaultpass-e2e.db",
   ]);
 
   await page.getByRole("button", { name: "Sharing", exact: true }).click();
