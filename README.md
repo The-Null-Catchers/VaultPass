@@ -89,6 +89,12 @@ The web proxy uses `API_INTERNAL_URL` (default `http://localhost:8000`). All web
 
 ## Tests
 
+Prerequisites: Python 3.12 with the virtual environment from [Develop without Docker](#develop-without-docker) activated, Node 22, and Flutter 3.47.7 (see [Reproducible Flutter toolchain](#reproducible-flutter-toolchain)). The backend tests also need Redis on `localhost:6379`, as in CI. The Compose stack doesn't publish its Redis port, so start a separate one:
+
+```bash
+docker run -d --rm --name vaultpass-test-redis -p 127.0.0.1:6379:6379 redis:7-alpine
+```
+
 ```bash
 cd backend
 pytest -q
@@ -115,11 +121,19 @@ flutter analyze
 flutter test
 ```
 
-Backend unit/security tests use an isolated SQLite database and substitute the Redis limiter; dedicated rate-limiter tests verify rejection and fail-closed behavior. CI separately runs PostgreSQL migrations. These distinctions matter: unit tests alone do not prove PostgreSQL concurrency behavior.
+Backend unit/security tests use an isolated SQLite database and disable the per-request rate limiter, but the per-account login limiter still uses Redis, which is why the tests need it; without Redis, failed logins return 503 because the limiter fails closed. Dedicated rate-limiter tests verify rejection and fail-closed behavior. CI separately runs PostgreSQL migrations. These distinctions matter: unit tests alone do not prove PostgreSQL concurrency behavior.
 
-Browser tests (`cd web && npm run e2e`, run in CI) use two Chromium contexts against the real backend: register, encrypt, lock, unlock and sync between clients; a concurrent edit rejected with 409 and kept as a new item; and an encrypted backup restored into another account, with a wrong password refused. Each checks that no plaintext secret, title or master password crosses the wire. The [case study](docs/CASE_STUDY.md) explains the zero-knowledge and conflict design.
+Browser tests (`cd web && npx playwright install chromium && npm run e2e`, run in CI) start their own backend on a SQLite database and a dev web server, and use two Chromium contexts against them: register, encrypt, lock, unlock and sync between clients; a concurrent edit rejected with 409 and kept as a new item; and an encrypted backup restored into another account, with a wrong password refused. Each checks that no plaintext secret, title or master password crosses the wire. The [case study](docs/CASE_STUDY.md) explains the zero-knowledge and conflict design.
 
-Limits: the E2E backend uses SQLite; mobile is covered by unit and widget tests, not device runs; physical biometric testing and an independent security review are outstanding.
+Outside CI, Playwright reuses anything already listening on ports 8000 and 3000. If those ports belong to the Compose stack or another service, choose free ones:
+
+```bash
+E2E_API_PORT=8012 E2E_WEB_PORT=3012 E2E_DB=/tmp/vaultpass-e2e-alt.db npm run e2e
+```
+
+Pointing `E2E_WEB_PORT` and `E2E_API_PORT` at a running Compose stack (with its API port published) runs every test except the team test, which needs the suite's SQLite database, against PostgreSQL and Redis instead.
+
+Limits: in CI the E2E backend uses SQLite; mobile is covered by unit and widget tests, not device runs; physical biometric testing and an independent security review are outstanding.
 
 ## Android artifacts
 
