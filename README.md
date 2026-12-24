@@ -168,6 +168,22 @@ See [.env.example](.env.example) and [deployment guide](docs/DEPLOYMENT.md). Nev
 
 ## Demo and screenshots
 
+### The story
+
+**User:** an invented freelance developer who keeps client logins in VaultPass and works from a laptop and a desktop. Every account, title and secret below is synthetic.
+
+**Problem:** the logins have to stay readable on both machines while the server sees only ciphertext. Two machines saving at once must never silently lose an edit. And before moving to a new account, the freelancer needs a backup they can carry over without exposing anything in plaintext.
+
+**Walkthrough** (each step is checked by the browser suite in `web/e2e`; the screenshots below are numbered to match):
+
+1. Create an account and save a login. It's encrypted in the browser, and the test checks that no title, secret or master password crosses the wire (screenshot 1).
+2. Lock, unlock again, and open the same vault in a second browser session. The item decrypts there, including an edit made in the first session (screenshot 2).
+3. Edit the same item on both machines. The first save wins; the second, stale save is rejected with HTTP 409, and its draft is kept as a new item instead of being lost (screenshots 3 and 4).
+4. From Settings, download an encrypted backup. The test checks that the file uses the `vaultpass-backup-v1` format, holds both items, and contains none of the titles, secrets or the master password in plaintext.
+5. Restore the file into a new account. A wrong backup password restores nothing (screenshot 5). The right one restores both items as new encrypted copies, which decrypt only in that browser.
+
+**Saved result:** the encrypted backup file, and the same logins restored into the new account. Sharing through a team vault (screenshot 6) is covered by a separate test.
+
 A [106-second recording](docs/evidence/vaultpass-acceptance-run.mp4) of the browser acceptance suite shows two sessions of one account, two browsers editing the same item (the stale save is rejected and kept as a new item), and an encrypted backup restored into a second account. It was recorded on 2026-12-21 from `main` at `906bcba` (only the recording option and helper below added) in Chromium 159 against the local FastAPI backend on SQLite. Every account, password and secret in it is synthetic, and every frame was reviewed before publishing. To record it again: `cd web && E2E_RECORD=1 npm run e2e` writes a video per browser to `test-results/` (local only; CI does not record).
 
 Screenshots from the same tests, captured on 2026-12-21 at `d6e123f` in Chromium 159 (1440 × 1000, synthetic data, each reviewed; the round badge in the corner is the Next.js development indicator):

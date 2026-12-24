@@ -34,7 +34,7 @@ PR #110 also fixed a defect these tests found: restoring a backup with the wrong
 ## Portfolio acceptance checklist
 
 - [x] Another person can reproduce the primary workflow from a clean checkout using the README and test credentials or fixtures. *(A fresh clone of `99e08bc` reproduced the Compose stack and the backend, web, browser and Flutter checks from the README on 2026-12-24; the two gaps it found, Redis for backend tests and fixed E2E ports, are fixed in the same change.)*
-- [ ] The demo tells one complete story with a defined user, problem, and saved result.
+- [x] The demo tells one complete story with a defined user, problem, and saved result. *(See [the story](README.md#the-story): an encrypted backup carried into a new account, with each step checked by the browser suite.)*
 - [x] Tests cover the main flow, an important failure, and access boundaries when multiple accounts are involved. *(Two-browser sync and a rejected concurrent edit in E2E; team roles, invitations and member removal with rekeying, and refresh-token replay in backend tests.)*
 - [x] Demo data is labeled synthetic and reproducible. Review screenshots and recordings for secrets and customer data. *(The fake import template and the E2E fixtures are synthetic and labeled; the [recording](docs/evidence/vaultpass-acceptance-run.mp4) was reviewed frame by frame.)*
 - [x] Include four to six real screenshots where appropriate, a 60–120 second recording, and working links. Identify the revision used for capture. *(A 106 s [recording](docs/evidence/vaultpass-acceptance-run.mp4) at `906bcba` and six [screenshots](docs/evidence/screenshots/) at `d6e123f`, linked from the README with browser and date.)*
