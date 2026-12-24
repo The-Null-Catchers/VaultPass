@@ -193,6 +193,12 @@ run. Keep checks and release builds on that same version. Upgrade the SDK in a
 separate change with analyzer/tests and Android/iOS build validation; following
 the moving `stable` channel can introduce new diagnostics without a source change.
 
+## License
+
+VaultPass is licensed under the [Apache License 2.0](LICENSE), covering the backend, web app and mobile app in this repository. Dependencies keep their own licenses; the copyleft ones are LGPL or MPL (psycopg; the libvips binaries `@img/sharp-libvips-*` that Next.js uses for images; certifi) and don't change the license of this code.
+
+Apart from automated Dependabot and GitHub Actions commits, all commits are by the repository owner; some carry a `Co-Authored-By` trailer for the AI assistant used to write them.
+
 ## Portfolio roadmap
 
 See the [repository-specific portfolio roadmap](PORTFOLIO_ROADMAP.md) for priorities, acceptance criteria, demo scope, and release evidence. This complements the existing implementation and status documentation.
